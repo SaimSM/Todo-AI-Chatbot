@@ -1,55 +1,76 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+---
+version_change: "0.0.0 → 1.0.0"
+modified_principles:
+  - "[PRINCIPLE_1_NAME]" → "I. Spec-Driven Development"
+  - "[PRINCIPLE_2_NAME]" → "II. No Manual Coding"
+  - "[PRINCIPLE_3_NAME]" → "III. Stateless Backend Architecture"
+  - "[PRINCIPLE_4_NAME]" → "IV. Persistent Conversation State"
+  - "[PRINCIPLE_5_NAME]" → "V. Stateless MCP Tools"
+  - "[PRINCIPLE_6_NAME]" → "VI. Tool-Based Agent Actions"
+added_sections:
+  - "VII. Mandatory Authentication"
+  - "VIII. User Isolation"
+  - "Allowed Technologies"
+  - "Disallowed Technologies"
+removed_sections:
+  - "[SECTION_2_NAME]"
+  - "[SECTION_3_NAME]"
+templates_requiring_updates:
+  - "✅ .specify/templates/plan-template.md"
+  - "✅ .specify/templates/spec-template.md"
+  - "✅ .specify/templates/tasks-template.md"
+todos: []
+---
+-->
+# AI Chatbot with MCP Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development
+Spec-driven development only. All work must begin from a specification.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. No Manual Coding
+No manual coding. AI agents must perform all development tasks.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Stateless Backend Architecture
+The backend architecture must be stateless.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Persistent Conversation State
+All conversation state must persist in the database.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Stateless MCP Tools
+MCP tools must be stateless.
 
-### [PRINCIPLE_6_NAME]
+### VI. Tool-Based Agent Actions
+AI agents may only act via MCP tools.
 
+### VII. Mandatory Authentication
+Authentication is mandatory on all endpoints.
 
-[PRINCIPLE__DESCRIPTION]
+### VIII. User Isolation
+User isolation must be enforced at every layer.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Allowed Technologies
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- **Frontend**: OpenAI ChatKit
+- **Backend**: FastAPI (Python)
+- **AI Logic**: OpenAI Agents SDK
+- **MCP Server**: Official MCP SDK
+- **ORM**: SQLModel
+- **Database**: Neon PostgreSQL
+- **Auth**: Better Auth with JWT
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Disallowed Technologies
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Server-side session memory
+- Direct database access by the agent
+- Tool logic embedded inside the agent
+- Hardcoded secrets or credentials
+- Bypassing MCP tools for task operations
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution applies to Phase III only.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-28 | **Last Amended**: 2026-01-28

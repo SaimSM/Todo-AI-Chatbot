@@ -1,0 +1,118 @@
+openapi: 3.0.0
+info:
+  title: AI-Powered Todo Chatbot API
+  version: 1.0.0
+  description: API for interacting with the AI-Powered Todo Chatbot for managing tasks.
+
+servers:
+  - url: /api/{user_id}
+    variables:
+      user_id:
+        default: defaultUser
+        description: Unique identifier for the user.
+
+security:
+  - bearerAuth: []
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    ChatMessage:
+      type: object
+      properties:
+        message:
+          type: string
+          description: The user's message to the chatbot.
+          example: "add a task to buy milk"
+        conversation_id:
+          type: string
+          nullable: true
+          description: Optional. The ID of the ongoing conversation. If not provided, a new conversation is started.
+          example: "conv_12345"
+      required:
+        - message
+
+    AssistantResponse:
+      type: object
+      properties:
+        response:
+          type: string
+          description: The assistant's natural language response.
+          example: "OK, I've added 'buy milk' to your list."
+        invoked_tools:
+          type: array
+          items:
+            type: object
+            properties:
+              tool_name:
+                type: string
+                description: The name of the MCP tool invoked.
+                example: "add_task"
+              tool_arguments:
+                type: object
+                description: Arguments passed to the invoked tool.
+                example:
+                  task_description: "buy milk"
+          description: List of MCP tools invoked by the AI agent.
+          example:
+            - tool_name: "add_task"
+              tool_arguments:
+                task_description: "buy milk"
+        conversation_id:
+          type: string
+          description: The ID of the current conversation.
+          example: "conv_12345"
+      required:
+        - response
+        - conversation_id
+
+paths:
+  /chat:
+    post:
+      summary: Send a message to the AI chatbot.
+      operationId: chatWithBot
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The unique identifier of the user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatMessage'
+      responses:
+        '200':
+          description: Successful response from the assistant.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssistantResponse'
+        '401':
+          description: Unauthorized - JWT token missing or invalid.
+        '400':
+          description: Bad Request - Invalid input or message.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+        '500':
+          description: Internal Server Error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string

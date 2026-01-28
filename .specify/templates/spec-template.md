@@ -100,6 +100,14 @@
 - **[Entity 1]**: [What it represents, key attributes without implementation]
 - **[Entity 2]**: [What it represents, relationships to other entities]
 
+## Constitution Compliance *(mandatory)*
+
+- **Spec-Driven**: Does this specification provide enough detail for an AI to implement it without further clarification?
+- **Statelessness**: Does the design adhere to the stateless backend and MCP tool principles?
+- **Data Persistence**: Is all necessary conversation state correctly identified for persistence?
+- **Authentication & Isolation**: Are authentication and user isolation requirements clearly defined for all relevant user stories?
+- **Technology**: Does this specification rely only on allowed technologies?
+
 ## Success Criteria *(mandatory)*
 
 <!--
